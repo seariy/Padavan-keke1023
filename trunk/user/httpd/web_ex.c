@@ -3577,6 +3577,12 @@ apply_cgi(const char *url, webs_t wp)
 		websRedirect(wp, current_url);
 		return 0;
 	}
+	else if (!strcmp(value, " RamFree "))
+	{
+		doSystem("sync; echo 3 > /proc/sys/vm/drop_caches");
+		websWrite(wp, "{\"sys_result\": 0}");
+		return 0;
+	}
 	else if (!strcmp(value, " RestoreNVRAM "))
 	{
 		websApply(wp, "Restarting.asp");
